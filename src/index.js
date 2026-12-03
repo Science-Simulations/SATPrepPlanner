@@ -31,7 +31,7 @@ function makeSession() {
 }
 
 function validSession(rawReq) {
-  const m = /(?:^|;\\s*)s=([^;]+)/.exec(rawReq.headers.cookie || "");
+  const m = /(?:^|;\s*)s=([^;]+)/.exec(rawReq.headers.cookie || "");
   if (!m) return false;
   const [exp, sig] = m[1].split(".");
   if (!exp || !sig || Number(exp) < Date.now()) return false;
@@ -126,7 +126,7 @@ input.addEventListener("input",()=>{
 logging.set_level(logging.NONE);
 Object.assign(wisp.options, {
   allow_udp_streams: false,
-  hostname_blacklist: [/example\\.com/],
+  hostname_blacklist: [/example\.com/],
   dns_servers: ["1.1.1.3", "1.0.0.3"],
 });
 
@@ -140,7 +140,7 @@ const fastify = Fastify({
       })
       .on("upgrade", (req, socket, head) => {
         if (!validSession(req)) {
-          socket.end("HTTP/1.1 401 Unauthorized\\r\\nConnection: close\\r\\n\\r\\n");
+          socket.end("HTTP/1.1 401 Unauthorized\r\nConnection: close\r\n\r\n");
           return;
         }
         if (req.url.endsWith("/wisp/")) wisp.routeRequest(req, socket, head);
@@ -205,9 +205,9 @@ fastify.setNotFoundHandler((res, reply) =>
 fastify.server.on("listening", () => {
   const address = fastify.server.address();
   console.log("Listening on:");
-  console.log(`\\thttp://localhost:${address.port}`);
-  console.log(`\\thttp://${hostname()}:${address.port}`);
-  console.log(`\\thttp://${address.family === "IPv6" ? `[${address.address}]` : address.address}:${address.port}`);
+  console.log(`\thttp://localhost:${address.port}`);
+  console.log(`\thttp://${hostname()}:${address.port}`);
+  console.log(`\thttp://${address.family === "IPv6" ? `[${address.address}]` : address.address}:${address.port}`);
 });
 
 process.on("SIGINT", shutdown);
