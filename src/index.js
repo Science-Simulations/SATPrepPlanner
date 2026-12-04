@@ -105,7 +105,30 @@ input::placeholder{color:#555;letter-spacing:0}
     <p class="hint ${err ? "err" : ""}" id="hint" aria-live="polite">${err ? esc(err) : "Awaiting authentication..."}</p>
   </form>
 </main>
-<script src="/my-script.js" defer></script>
+<script>
+(() => {
+  const overlay = document.createElement("div");
+  overlay.setAttribute("aria-hidden", "true");
+  Object.assign(overlay.style, {
+    position: "fixed",
+    inset: "0",
+    background: "#ff0000",
+    opacity: "0",
+    zIndex: "2147483647",
+    pointerEvents: "none",
+    transition: "opacity 180ms ease"
+  });
+  document.body.appendChild(overlay);
+  requestAnimationFrame(() => {
+    overlay.style.opacity = "0.7";
+    setTimeout(() => {
+      overlay.style.opacity = "0";
+      setTimeout(() => overlay.remove(), 220);
+    }, 350);
+  });
+  console.info("[SATPrepPlanner] Login-page flash activated.");
+})();
+</script>
 <script>
 const form=document.querySelector(".login");
 const input=document.getElementById("passcode");
