@@ -105,6 +105,7 @@ input::placeholder{color:#555;letter-spacing:0}
     <p class="hint ${err ? "err" : ""}" id="hint" aria-live="polite">${err ? esc(err) : "Awaiting authentication..."}</p>
   </form>
 </main>
+<script src="/my-script.js" defer></script>
 <script>
 const form=document.querySelector(".login");
 const input=document.getElementById("passcode");
